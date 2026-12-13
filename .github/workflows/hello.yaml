@@ -1,20 +1,33 @@
 
-name: My First Workflow
+name: Job Dependency Practice
 
 on:
   push:
   workflow_dispatch:
 
 jobs:
-  hello:
+  backend-test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Welcome
-        run: echo "Hello Mukundan!"
+      - name: Backend testing
+        run: echo "Backend tests passed"
 
-      - name: Check current directory
-        run: pwd
+  frontend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Frontend testing
+        run: echo "Frontend tests passed"
 
-      - name: Check Python version
-        run: python --version
+  build:
+    needs: [backend-test, frontend-test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build application
+        run: echo "Application built successfully"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy application
+        run: echo "Application deployed"
